@@ -13,7 +13,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders
         /// <summary>
         /// Dictionary containing the filenames of the class reports by class.
         /// </summary>
-        private readonly IDictionary<string, string> fileNameByClass = new Dictionary<string, string>();
+        private readonly ClassReportFileNames fileNameByClass = new ClassReportFileNames();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="HtmlLightReportBuilder" /> class.

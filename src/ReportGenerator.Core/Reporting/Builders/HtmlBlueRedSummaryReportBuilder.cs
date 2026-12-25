@@ -34,7 +34,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders
         public override void CreateSummaryReport(SummaryResult summaryResult)
         {
             using (var renderer = new HtmlRenderer(
-                new Dictionary<string, string>(),
+                new ClassReportFileNames(),
                 true,
                 HtmlMode.InlineCssAndJavaScript,
                 new string[] { "custom_adaptive.css", "custom_bluered.css" },

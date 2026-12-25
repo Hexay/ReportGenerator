@@ -26,7 +26,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders
         /// <summary>
         /// Dictionary containing the filenames of the class reports by class.
         /// </summary>
-        private static readonly Dictionary<string, string> FileNameByClass = new Dictionary<string, string>();
+        private static readonly ClassReportFileNames FileNameByClass = new ClassReportFileNames();
 
         /// <summary>
         /// Gets the report type.
@@ -209,7 +209,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders
                     fileName = firstPart + lastPart;
                 }
 
-                if (FileNameByClass.Values.Any(v => v.Equals(fileName, StringComparison.OrdinalIgnoreCase)))
+                if (FileNameByClass.IsUsed(fileName))
                 {
                     int counter = 2;
                     string fileNameWithoutExtension = fileName.Substring(0, fileName.Length - 4);
@@ -219,7 +219,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders
                         fileName = fileNameWithoutExtension + counter + ".xml";
                         counter++;
                     }
-                    while (FileNameByClass.Values.Any(v => v.Equals(fileName, StringComparison.OrdinalIgnoreCase)));
+                    while (FileNameByClass.IsUsed(fileName));
                 }
 
                 FileNameByClass.Add(key, fileName);

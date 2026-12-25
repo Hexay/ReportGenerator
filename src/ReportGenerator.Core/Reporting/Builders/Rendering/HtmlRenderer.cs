@@ -40,7 +40,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders.Rendering
         /// <summary>
         /// Dictionary containing the filenames of the class reports by class.
         /// </summary>
-        private readonly IDictionary<string, string> fileNameByClass;
+        private readonly ClassReportFileNames fileNameByClass;
 
         /// <summary>
         /// Indicates that only a summary report is created (no class reports).
@@ -97,7 +97,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders.Rendering
         /// <param name="additionalCssFileResource">Optional additional CSS file resource.</param>
         /// <param name="includeAllDatesInCharts">Indicating whether all dates should be included in charts.</param>
         internal HtmlRenderer(
-            IDictionary<string, string> fileNameByClass,
+            ClassReportFileNames fileNameByClass,
             bool onlySummary,
             HtmlMode htmlMode,
             string cssFileResource = "custom.css",
@@ -123,7 +123,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders.Rendering
         /// <param name="cssFileResource">Optional CSS file resource.</param>
         /// <param name="includeAllDatesInCharts">Indicating whether all dates should be included in charts.</param>
         internal HtmlRenderer(
-            IDictionary<string, string> fileNameByClass,
+            ClassReportFileNames fileNameByClass,
             bool onlySummary,
             HtmlMode htmlMode,
             string[] additionalCssFileResources,
@@ -1928,7 +1928,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders.Rendering
                     fileName = firstPart + lastPart;
                 }
 
-                if (this.fileNameByClass.Values.Any(v => v.Equals(fileName, StringComparison.OrdinalIgnoreCase)))
+                if (this.fileNameByClass.IsUsed(fileName))
                 {
                     int counter = 2;
                     string fileNameWithoutExtension = fileName.Substring(0, fileName.Length - 4);
@@ -1938,7 +1938,7 @@ namespace Palmmedia.ReportGenerator.Core.Reporting.Builders.Rendering
                         fileName = fileNameWithoutExtension + counter + ".html";
                         counter++;
                     }
-                    while (this.fileNameByClass.Values.Any(v => v.Equals(fileName, StringComparison.OrdinalIgnoreCase)));
+                    while (this.fileNameByClass.IsUsed(fileName));
                 }
 
                 this.fileNameByClass.Add(key, fileName);
